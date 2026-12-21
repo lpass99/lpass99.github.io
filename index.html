@@ -1,35 +1,123 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Il mio sito</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Titolo nella scheda del browser e su Google -->
+  <title>Luca Passarella · Theoretical Physics</title>
+  <!-- Descrizione che Google mostra sotto il titolo -->
+  <meta name="description" content="Luca Passarella, PhD candidate in theoretical physics at Politecnico di Torino and INFN Torino. Dense-matter equation of state, neutron stars, QCD phase diagram, Bayesian inference.">
+  <!-- Icone: Font Awesome (email, GitHub, ...) e Academicons (ORCID, INSPIRE, Scholar) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <header>
-        <h1>Benvenuto nel mio sito!</h1>
-        <nav>
-            <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">Chi sono</a></li>
-                <li><a href="contact.html">Contatti</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <main>
-        <section>
-            <h2>Il mio progetto su GitHub Pages</h2>
-            <p>Questa è una pagina di esempio per il tuo sito. Puoi aggiungere testo, immagini e link.</p>
-        </section>
-    </main>
+  <!-- ===== HEADER: uguale in tutte le pagine. Cambia solo la classe "active". ===== -->
+  <header class="site">
+    <div class="container">
+      <a class="name" href="index.html">Luca Passarella</a>
+      <nav>
+        <a href="index.html" class="active">About</a>
+        <a href="publications.html">Publications</a>
+        <a href="talks.html">Talks</a>
+        <a href="cv.html">CV</a>
+      </nav>
+    </div>
+  </header>
 
-    <footer>
-        <p>&copy; 2025 Il mio sito. Tutti i diritti riservati.</p>
-    </footer>
+  <main>
+    <div class="container">
 
-    <script src="script.js"></script>
+      <!-- ===== PRESENTAZIONE ===== -->
+      <section class="intro">
+        <!-- Colonna sinistra: foto + figura animata M–R -->
+        <div class="side">
+          <img class="profile" src="assets/img/profile.jpg" alt="Photo of Luca Passarella">
+          <figure class="mr-figure">
+            <canvas id="mr-canvas" aria-label="Animated mass-radius diagram of the two-families scenario"></canvas>
+            <!-- <figcaption>
+              Two-families scenario: hadronic stars (HS) and quark stars (QS),
+              from prior to posterior. Illustrative, based on
+              <a href="https://doi.org/10.1016/j.jheap.2026.100715">JHEAp 55, 100715</a>.
+            </figcaption> -->
+          </figure>
+        </div>
+        <div>
+          <h1>Luca Passarella</h1>
+          <p class="role">PhD candidate in Physics · Politecnico di Torino &amp; INFN Torino</p>
+
+          <p>
+            I am a theoretical physicist working on <strong>strongly interacting matter under extreme
+            conditions</strong>. My research connects the equation of state of dense and hot QCD matter
+            with the astrophysics of <strong>neutron stars</strong> and compact objects.
+          </p>
+          <p>My work follows two lines:</p>
+          <ul>
+            <li>
+              <strong>QCD matter at finite temperature.</strong> I develop effective chiral–dilaton
+              Lagrangians to compute the equation of state across the QCD phase diagram, going beyond
+              the mean-field approximation by including thermal field fluctuations.
+            </li>
+            <li>
+              <strong>Bayesian inference for compact stars.</strong> I build Bayesian and Markov Chain
+              Monte Carlo pipelines that constrain dense-matter models with multi-messenger astrophysical and nuclear-physics data.
+              <!-- and nuclear-physics data, for example to test whether strange quark stars and hadronic
+              stars can coexist. -->
+            </li>
+          </ul>
+          <p>
+            For collaborations or questions about my work, feel free to
+            <a href="mailto:luca_passarella@polito.it">get in touch</a>.
+          </p>
+
+          <div class="links">
+            <a href="mailto:luca_passarella@polito.it"><i class="fa-solid fa-envelope"></i>Email</a>
+            <a href="https://inspirehep.net/authors/2963917"><i class="ai ai-inspire"></i>INSPIRE-HEP</a>
+            <a href="https://orcid.org/0009-0005-0132-7579"><i class="ai ai-orcid"></i>ORCID</a>
+            <a href="https://www.polito.it/personale?p=luca_passarella"><i class="fa-solid fa-building-columns"></i>Politecnico di Torino</a>
+            <a href="https://scholar.google.com/citations?user=UosLvQIAAAAJ&hl=it"><i class="ai ai-google-scholar"></i>Google Scholar</a>
+            <a href="https://github.com/lpass99"><i class="fa-brands fa-github"></i>GitHub</a>
+            <a href="cv.html"><i class="fa-solid fa-file-lines"></i>CV</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== INTERESSI DI RICERCA ===== -->
+      <h2>Research interests</h2>
+      <ul>
+        <li>Equation of state of dense matter and neutron-star structure</li>
+        <li>Bayesian inference and MCMC for nuclear astrophysics</li>
+        <li>QCD phase diagram, chiral symmetry and scale (dilaton) symmetry breaking</li>
+        <li>Thermal field fluctuations in effective Lagrangians</li>
+        <li>Strange quark stars and the two-families scenario</li>
+      </ul>
+
+      <!-- ===== NEWS: aggiungi una riga <li> in cima per ogni novità ===== -->
+      <h2>News</h2>
+      <ul class="clean dated">
+        <li><span class="date">Dec 2026</span> <div>New preprint on gluon condensate evaporation in pure-gauge QCD: <a href="https://arxiv.org/abs/2612.06507">arXiv:2612.06507</a>.</div></li>
+        <li><span class="date">Sep 2026</span> <div>Paper on metastability of protoneutron stars in the two-families scenario published in <a href="https://doi.org/10.1103/4bjg-kkn5">Phys. Rev. D</a>.</div></li>
+        <li><span class="date">Jun 2026</span> <div>Talk at <em>QCD@Work 2026</em>, Trani (Italy).</div></li>
+        <li><span class="date">Jun 2026</span> <div>Bayesian analysis of quark-star/hadronic-star coexistence, now published in <a href="https://doi.org/10.1016/j.jheap.2026.100715">JHEAp</a>.</div></li>
+        <li><span class="date">May 2026</span> <div>Awarded the <strong>Best Talk Prize</strong> at <em>QCS 2026 – Quark and Compact Stars</em>, Tokai (Japan).</div></li>
+      </ul>
+
+    </div>
+  </main>
+
+  <footer class="site">
+    <div class="container">© 2026 Luca Passarella · Last updated December 2026</div>
+  </footer>
+
+  <!-- ===== ANIMAZIONE DI SFONDO =====
+       Ne resta attiva una sola. Per cambiarla, sposta il commento
+       da una riga all'altra; per toglierla, commentale entrambe. -->
+  <!-- <script src="assets/js/bg-mr.js"></script> -->
+  <!-- <script src="assets/js/bg-merger.js"></script>  -->
+  <!-- Figura M–R sotto la foto (disegna nel <canvas id="mr-canvas">) -->
+   <!-- <script src="assets/js/mr-figure.js"></script>  -->
+
 </body>
 </html>

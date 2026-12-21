@@ -1,0 +1,148 @@
+/* =========================================================
+   style.css — l'aspetto di TUTTO il sito sta qui.
+   Cambia un colore qui e cambia su tutte le pagine.
+   ========================================================= */
+
+/* 1. Variabili: i "parametri" del design. Modifica questi per primi. */
+:root {
+  --bg: #fdfdfc;          /* sfondo pagina */
+  --text: #1d1d1f;        /* testo principale */
+  --muted: #6b6b70;       /* testo secondario (date, autori) */
+  --accent: #1f4e8c;      /* colore dei link e dei dettagli */
+  --line: #e4e4e7;        /* linee di separazione */
+  --maxw: 760px;          /* larghezza massima del contenuto */
+  --font: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* Modalità scura automatica se il computer del visitatore è in dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416;
+    --text: #e8e8ea;
+    --muted: #9a9aa2;
+    --accent: #8ab4f8;
+    --line: #2c2c31;
+  }
+}
+
+/* 2. Base */
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); }  /* lo sfondo sta su html, così l'animazione può stare sotto al testo */
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font);
+  line-height: 1.6;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+img { max-width: 100%; height: auto; display: block; }
+h1, h2, h3 { font-family: var(--font-ui); line-height: 1.25; }
+h2 {
+  font-size: 1.05rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.3rem;
+  margin-top: 2.5rem;
+}
+
+/* 3. Struttura: header in alto, contenuto centrato, footer */
+.container { max-width: var(--maxw); margin: 0 auto; padding: 0 1.25rem; }
+
+header.site {
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-ui);
+}
+header.site .container {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1rem; padding-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem;
+}
+header.site .name { font-weight: 600; color: var(--text); font-size: 1rem; }
+header.site nav a {
+  margin-left: 1.2rem; color: var(--muted); font-size: 0.9rem;
+}
+header.site nav a:first-child { margin-left: 0; }
+header.site nav a.active, header.site nav a:hover { color: var(--accent); text-decoration: none; }
+
+main { padding: 2rem 0 3rem; }
+
+footer.site {
+  border-top: 1px solid var(--line);
+  color: var(--muted); font-family: var(--font-ui); font-size: 0.8rem;
+  padding: 1.5rem 0;
+}
+
+/* 4. Home: foto + presentazione */
+.intro { display: flex; gap: 2rem; align-items: flex-start; }
+.intro img.profile {
+  width: 240px; height: 240px; object-fit: cover; border-radius: 50%;  /* dimensione foto profilo */
+  flex-shrink: 0;
+}
+.intro h1 { margin: 0 0 0.2rem; font-size: 1.8rem; }
+.intro .role { color: var(--muted); font-family: var(--font-ui); font-size: 0.9rem; margin: 0 0 1rem; }
+
+.links { font-family: var(--font-ui); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; }
+/* Icone accanto ai link: dimensione e spazio dal testo */
+.links a i { font-size: 1.05em; margin-right: 0.35rem; }
+
+/* Su schermi stretti (telefono) foto sopra il testo */
+@media (max-width: 640px) {
+  .intro { flex-direction: column; align-items: center; }
+  .intro h1, .intro .role { text-align: center; }
+  .links { justify-content: center; }
+}
+
+/* 5. Liste di pubblicazioni / news / talk */
+ul.clean { list-style: none; padding: 0; margin: 0; }
+ul.clean > li { padding: 0.7rem 0; border-bottom: 1px solid var(--line); }
+ul.clean > li:last-child { border-bottom: none; }
+
+.pub-title { font-weight: 600; }
+.pub-authors, .pub-venue { color: var(--muted); font-size: 0.9rem; }
+.pub-authors .me { color: var(--text); font-weight: 600; }
+.pub-links { font-family: var(--font-ui); font-size: 0.78rem; margin-top: 0.2rem; }
+.pub-links a {
+  border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.45rem; margin-right: 0.3rem;
+}
+
+.date { color: var(--muted); font-family: var(--font-ui); font-size: 0.85rem; }
+
+/* Righe con data a sinistra (News, Talks) */
+ul.dated > li { display: grid; grid-template-columns: 6.5rem 1fr; gap: 1rem; }
+@media (max-width: 640px) { ul.dated > li { grid-template-columns: 1fr; gap: 0; } }
+
+/* 6. CV: righe con anno a sinistra */
+.cv-row { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: 0.6rem 0; }
+.cv-row .when { color: var(--muted); font-family: var(--font-ui); font-size: 0.85rem; }
+.cv-row .what p { margin: 0.15rem 0; }
+@media (max-width: 640px) { .cv-row { grid-template-columns: 1fr; gap: 0; } }
+
+/* 7. Galleria foto */
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; }
+.gallery figcaption { font-size: 0.8rem; color: var(--muted); font-family: var(--font-ui); margin-top: 0.3rem; }
+
+.button {
+  display: inline-block; font-family: var(--font-ui); font-size: 0.85rem;
+  border: 1px solid var(--accent); border-radius: 5px; padding: 0.35rem 0.9rem;
+}
+
+/* Etichette "Talk" / "Poster" / premio nella pagina Talks */
+.tag {
+  font-family: var(--font-ui); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;
+  border: 1px solid var(--line); border-radius: 4px; padding: 0.05rem 0.4rem; color: var(--muted);
+  vertical-align: 0.1em;
+}
+.tag.prize { border-color: #c9a227; color: #a07d10; }
+
+/* Colonna sinistra della home: foto + figura M–R */
+.intro .side { width: 240px; flex-shrink: 0; }
+.mr-figure { margin: 1.5rem 0 0; }
+.mr-figure canvas { width: 100%; aspect-ratio: 1 / 1.05; display: block; }
+.mr-figure figcaption { font-family: var(--font-ui); font-size: 0.68rem; color: var(--muted); line-height: 1.4; margin-top: 0.3rem; }
+/* Sul telefono la figura non c'è spazio: la nascondiamo */
+@media (max-width: 640px) { .mr-figure { display: none; } }
